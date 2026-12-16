@@ -3,17 +3,17 @@ import { makeNewTodo } from './make-new-todo';
 import { validateTodoDescription } from '../schemas/validate-todo-description';
 import { Todo } from '../schemas/todo.contract';
 
-type invalidTodo = {
+export type InvalidTodo = {
   success: false;
   errors: string[];
 };
 
-type ValidTodo = {
+export type ValidTodo = {
   success: true;
   data: Todo;
 };
 
-type MakeValidatedTodo = invalidTodo | ValidTodo;
+type MakeValidatedTodo = InvalidTodo | ValidTodo;
 
 export function makeValidatedTodo(description: string): MakeValidatedTodo {
   const cleanDescription = sanitizeStr(description);
